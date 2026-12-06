@@ -45,3 +45,10 @@ docker run --rm --name osrr_vitruvio -e VITRUVIO_OPTIMIZE=0 osrr/leggedrobotics_
   - `ga.m`, `optimoptions.m` (+ placeholder `gacreationuniform`, `mutationadaptfeasible`, `gaplotbestindiv`): uniform creation in bounds, rank scaling, stochastic-uniform selection, `ceil(0.05P)` elites, crossover fraction 0.8 with intermediate crossover, adaptive Gaussian mutation clipped to bounds; serial (no `UseParallel`).
   - `string.m`, `table.m`, `vitruvio_table_.m` — print-only stand-ins for `tabulateResults`.
   - `cross.m` — fast exact `cross` (Octave's m-file version took ~40% of run time).
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/leggedrobotics__vitruvio:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/leggedrobotics__vitruvio:demo osrr/leggedrobotics__vitruvio:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
