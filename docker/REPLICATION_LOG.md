@@ -4,23 +4,23 @@ year: 2020
 repo: leggedrobotics__vitruvio
 url: https://github.com/leggedrobotics/vitruvio
 commit: 866a8a9
-paper: Vitruvio: An Open-Source Leg Design Optimization Toolbox for Walking Robots
+paper: "Vitruvio: An Open-Source Leg Design Optimization Toolbox for Walking Robots"
 languages: MATLAB
 ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/demo/run_demo.m, docker/demo/summarize.m, docker/demo/test_rnea.m, docker/demo/ifelse_.m, docker/demo/tf_.m, docker/octave_compat/+robotics/{RigidBodyTree,RigidBody,Joint}.m, docker/octave_compat/{ga,optimoptions,gacreationuniform,mutationadaptfeasible,gaplotbestindiv,quat2rotm,rotm2eul,string,table,vitruvio_table_,cross}.m
 base_image: gnuoctave/octave:9.4.0
-gpu_required: no
+gpu_required: "no"
 data: bundled (data/importedMotionData/ANYmalBear_fastTrot.mat, TOWR trot trajectory)
-demo: upstream main.m evaluated in Octave on the ANYmal fast trot: IK, joint speed/torque/power/energy for 4 legs, then GA link-length optimization of leg LF (pop 10 x 10 generations, the main.m defaults, cost = summed joint torque)
+demo: "upstream main.m evaluated in Octave on the ANYmal fast trot: IK, joint speed/torque/power/energy for 4 legs, then GA link-length optimization of leg LF (pop 10 x 10 generations, the main.m defaults, cost = summed joint torque)"
 run_command: docker build --progress=plain -t osrr/leggedrobotics__vitruvio:demo . && docker run --rm --name osrr_vitruvio osrr/leggedrobotics__vitruvio:demo
 result: success
-result_detail: ANYmal trot nominal LF peak torque HAA/HFE/KFE 8.6/49.7/42.4 Nm, E_mech 0.22/44.9/5.7 J/cycle; GA optimized LF thigh/shank 0.25/0.33 -> 0.245/0.297 m, penalty 0.916 (-8.4% summed joint torque, paper: 5-10%); RNEA port matches closed form to 2e-15; RESULT: PASS
+result_detail: "ANYmal trot nominal LF peak torque HAA/HFE/KFE 8.6/49.7/42.4 Nm, E_mech 0.22/44.9/5.7 J/cycle; GA optimized LF thigh/shank 0.25/0.33 -> 0.245/0.297 m, penalty 0.916 (-8.4% summed joint torque, paper: 5-10%); RNEA port matches closed form to 2e-15; RESULT: PASS"
 fixes: Octave ports of Robotics System Toolbox (RigidBodyTree/RigidBody/Joint + RNEA inverseDynamics, quat2rotm, rotm2eul) and Global Optimization Toolbox (ga, optimoptions); print-only string/table stand-ins; fast exact cross() (Octave m-file was 40% of runtime); headless driver that regexprep-toggles main.m
 image_size: 4.29 GB (base image; repo layer < 10 MB)
 build_minutes: 1
 work_minutes: 50
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
