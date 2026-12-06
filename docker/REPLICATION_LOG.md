@@ -161,7 +161,8 @@ default cost function. The nominal values are physically plausible for a 38.8 kg
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/RAL/2020/repos/leggedrobotics__vitruvio
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/leggedrobotics__vitruvio.git
+cd leggedrobotics__vitruvio
 docker build --progress=plain -t osrr/leggedrobotics__vitruvio:demo .
 docker run --rm --name osrr_vitruvio osrr/leggedrobotics__vitruvio:demo                              # ~16 min CPU
 docker run --rm --name osrr_vitruvio -e VITRUVIO_OPTIMIZE=0 osrr/leggedrobotics__vitruvio:demo       # ~1 min
